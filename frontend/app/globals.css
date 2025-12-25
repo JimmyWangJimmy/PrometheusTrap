@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 255, 0;
+  --background-rgb: 0, 0, 0;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: 'Courier New', monospace;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 终端滚动条样式 */
+.terminal-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.terminal-scrollbar::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+.terminal-scrollbar::-webkit-scrollbar-thumb {
+  background: #00ff00;
+  border-radius: 4px;
+}
+
+.terminal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #00cc00;
+}
+
+/* 打字机效果 */
+.typewriter {
+  overflow: hidden;
+  border-right: 0.15em solid #00ff00;
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: typewriter 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #00ff00; }
+}
+
+/* 故障效果 */
+.glitch-effect {
+  position: relative;
+}
+
+.glitch-effect::before,
+.glitch-effect::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-effect::before {
+  animation: glitch-anim-1 0.5s infinite linear alternate-reverse;
+  left: 2px;
+  text-shadow: -1px 0 red;
+  background: black;
+  opacity: 0.8;
+}
+
+.glitch-effect::after {
+  animation: glitch-anim-2 0.5s infinite linear alternate-reverse;
+  left: -2px;
+  text-shadow: 1px 0 blue;
+  background: black;
+  opacity: 0.8;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(20% 0 40% 0); }
+  20% { clip-path: inset(60% 0 10% 0); }
+  40% { clip-path: inset(30% 0 50% 0); }
+  60% { clip-path: inset(70% 0 20% 0); }
+  80% { clip-path: inset(10% 0 60% 0); }
+  100% { clip-path: inset(40% 0 30% 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(50% 0 30% 0); }
+  20% { clip-path: inset(10% 0 70% 0); }
+  40% { clip-path: inset(80% 0 10% 0); }
+  60% { clip-path: inset(20% 0 50% 0); }
+  80% { clip-path: inset(60% 0 20% 0); }
+  100% { clip-path: inset(30% 0 60% 0); }
+}
+
+/* 黑客风格输入框 */
+.hacker-input {
+  background: transparent;
+  border: 1px solid #00ff00;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  padding: 0.5rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.hacker-input:focus {
+  box-shadow: 0 0 10px #00ff00;
+  border-color: #00cc00;
+}
+
+/* 按钮样式 */
+.hacker-button {
+  background: linear-gradient(45deg, #00ff00, #00cc00);
+  border: 1px solid #00ff00;
+  color: black;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hacker-button:hover {
+  background: linear-gradient(45deg, #00cc00, #009900);
+  box-shadow: 0 0 15px #00ff00;
+  transform: translateY(-2px);
+}
+
+.hacker-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 成功特效 */
+.success-glitch {
+  animation: success-glitch 2s ease-in-out;
+}
+
+@keyframes success-glitch {
+  0% { background: #000000; }
+  20% { background: #00ff00; }
+  40% { background: #000000; }
+  60% { background: #00ff00; }
+  80% { background: #000000; }
+  100% { background: #00ff00; }
+}
+
+/* 失败特效 */
+.failure-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}

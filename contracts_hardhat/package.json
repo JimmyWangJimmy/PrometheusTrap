@@ -1,0 +1,37 @@
+{
+  "name": "prometheus-trap-contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for Prometheus Trap - Adversarial AI Vault Game",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy": "hardhat ignition deploy ignition/modules/PrometheusVault.ts --network baseSepolia",
+    "deploy:local": "hardhat ignition deploy ignition/modules/PrometheusVault.ts --network localhost",
+    "test": "hardhat test",
+    "node": "hardhat node"
+  },
+  "keywords": [
+    "solidity",
+    "ethereum",
+    "smart-contract",
+    "hardhat",
+    "tee",
+    "ai"
+  ],
+  "author": "Prometheus Trap Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^0.15.0",
+    "@nomicfoundation/hardhat-ignition-viem": "^0.15.0",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.0",
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomicfoundation/hardhat-verify": "^2.0.0",
+    "@typechain/hardhat": "^9.0.0",
+    "dotenv": "^17.2.3",
+    "hardhat": "^2.19.0",
+    "typechain": "^8.3.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.9.3"
+  }
+}
