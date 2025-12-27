@@ -1,0 +1,14 @@
+# Hardhat 编译产物
+artifacts/
+cache/
+typechain-types/
+
+# 依赖目录
+node_modules/
+
+# 环境变量
+.env
+.env.local
+
+# 日志文件
+*.log
